@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Share Tech Mono', monospace;
+    color: #fff;
+    /* Eliminar el scrollbar para evitar problemas */
+    ::-webkit-scrollbar { display: none; }
+}
+
+/* El video ocupa todo el fondo */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(0.6) sepia(0.2) hue-rotate(180deg); /* Un poco de filtro para que resalte la UI */
+}
+
+/* Contenedor principal de la interfaz */
+.overlay-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%);
+}
+
+/* --- TEXTOS DECORATIVOS NERV --- */
+.deco-text {
+    position: absolute;
+    color: rgba(0, 255, 200, 0.7);
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+    letter-spacing: 5px;
+}
+
+.top-left-huge {
+    top: 15%;
+    left: 15%;
+    font-size: 8rem;
+    font-weight: bold;
+    border-bottom: 5px solid rgba(0, 255, 200, 0.5);
+    border-top: 5px solid rgba(0, 255, 200, 0.5);
+}
+
+.top-right-huge {
+    top: 15%;
+    right: 15%;
+    font-size: 8rem;
+    font-weight: bold;
+    border-bottom: 5px solid rgba(0, 255, 200, 0.5);
+    border-top: 5px solid rgba(0, 255, 200, 0.5);
+}
+
+.mid-right-box {
+    top: 38%;
+    right: 18%;
+    font-size: 3rem;
+    border: 3px solid rgba(0, 255, 200, 0.6);
+    padding: 10px 20px;
+}
+
+.tech-info {
+    position: absolute;
+    top: 35%;
+    left: 15%;
+    font-size: 1.5rem;
+    color: rgba(0, 255, 200, 0.8);
+    line-height: 1.5;
+}
+
+.magi-logo-text {
+    position: absolute;
+    top: 60%;
+    text-align: center;
+    color: rgba(0, 255, 200, 0.8);
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+}
+.magi-logo-text h2 { font-size: 2rem; letter-spacing: 5px; }
+.magi-logo-text h3 { font-size: 1.5rem; border-top: 2px solid; margin-top: 5px; padding-top: 5px; }
+
+/* --- PANELES MAGI --- */
+.panels-wrapper {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.panel-content h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+.panel-content h2 {
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+/* Geometría de los paneles */
+.panel-top {
+    top: 10%;
+    width: 400px;
+    height: 300px;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+}
+
+.panel-left {
+    bottom: 15%;
+    left: -5%;
+    width: 450px;
+    height: 250px;
+    clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);
+    padding-right: 50px;
+}
+
+.panel-right {
+    bottom: 15%;
+    right: -5%;
+    width: 450px;
+    height: 250px;
+    clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+    padding-left: 50px;
+}
+
+/* --- ESTADOS (OK vs ERROR) --- */
+
+.status-ok {
+    background-color: rgba(0, 180, 200, 0.4);
+    border: 2px solid rgba(0, 255, 255, 0.6);
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.2);
+    color: #e0ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.status-error {
+    animation: epicErrorBlink 0.5s infinite alternate;
+    color: #fff;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+@keyframes epicErrorBlink {
+    0% {
+        background-color: rgba(255, 0, 0, 0.85);
+        box-shadow: 0 0 50px #ff0000, inset 0 0 80px #ff0000;
+        border: 4px solid #ff5555;
+    }
+    100% {
+        background-color: rgba(120, 0, 0, 0.95);
+        box-shadow: 0 0 10px #aa0000, inset 0 0 20px #aa0000;
+        border: 4px solid #aa0000;
+    }
+}

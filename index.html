@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Video de fondo. Asegúrate de tener un archivo background.mp4 en la carpeta -->
+    <video id="bg-video" autoplay loop muted>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+    
+    <div class="overlay-container">
+        
+        <!-- Textos y decoraciones tipo NERV -->
+        <div class="deco-text top-left-huge">提訴</div>
+        <div class="deco-text top-right-huge">決議</div>
+        <div class="deco-text mid-right-box">承認</div>
+
+        <div class="tech-info">
+            <p>CODE : 378</p>
+            <p>FILE : MAGI_SYS</p>
+            <p>EX_MODE : OFF</p>
+            <p>PRIORITY : AAA</p>
+        </div>
+
+        <!-- MAGI System Text -->
+        <div class="magi-logo-text">
+            <h2>MAGI</h2>
+            <h2>SYSTEM</h2>
+            <h3>DASHBOARD</h3>
+        </div>
+
+        <!-- Paneles de estado -->
+        <div class="panels-wrapper">
+            <!-- Panel 1: Claude (Abajo Izquierda) -->
+            <div id="panel-claude" class="panel panel-left status-ok">
+                <div class="panel-content">
+                    <h1>ANTHROPIC<br>CLAUDE 3.5 SONNET</h1>
+                    <h2 class="status-text">ONLINE (ESTADO: OK)</h2>
+                </div>
+            </div>
+
+            <!-- Panel 2: Gemini (Centro Arriba) -->
+            <div id="panel-gemini" class="panel panel-top status-ok">
+                <div class="panel-content">
+                    <h1>GEMINI 3.1 PRO</h1>
+                    <h2 class="status-text">ONLINE (ESTADO: OK)</h2>
+                </div>
+            </div>
+
+            <!-- Panel 3: Local (Abajo Derecha) -->
+            <div id="panel-local" class="panel panel-right status-ok">
+                <div class="panel-content">
+                    <h1>SERVICIO DE<br>PRUEBA LOCAL (API)</h1>
+                    <h2 class="status-text">ONLINE (ESTADO: OK)</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
