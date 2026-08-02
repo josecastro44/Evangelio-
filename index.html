@@ -14,16 +14,31 @@
     
     <div class="overlay-container">
         
+        <!-- Logo de NERV centrado y semi transparente -->
+        <img src="nerv-logo.png" alt="NERV" class="nerv-logo">
+        
+        <!-- Mita en la esquina inferior derecha -->
+        <img src="mita.png" alt="Mita" class="mita-corner">
+
+        <!-- EVA-01 Scanner en la esquina inferior izquierda -->
+        <div class="eva-scanner-container">
+            <img src="eva-scanner.png" alt="EVA-01 Scanner" class="eva-scanner-img">
+            <div id="eva-fail-gemini" class="eva-fail-dot" style="top: 15%; left: 50%;"></div> <!-- Cabeza -->
+            <div id="eva-fail-claude" class="eva-fail-dot" style="top: 45%; left: 25%;"></div> <!-- Brazo Izquierdo -->
+            <div id="eva-fail-local" class="eva-fail-dot" style="top: 45%; left: 75%;"></div> <!-- Brazo Derecho -->
+            <div class="eva-scanner-title">EVANGELION UNIT-01</div>
+        </div>
+        
         <!-- Textos y decoraciones tipo NERV -->
         <div class="deco-text top-left-huge">提訴</div>
         <div class="deco-text top-right-huge">決議</div>
         <div class="deco-text mid-right-box">承認</div>
 
         <div class="tech-info">
-            <p>CODE : 378</p>
-            <p>FILE : MAGI_SYS</p>
-            <p>EX_MODE : OFF</p>
-            <p>PRIORITY : AAA</p>
+            <p id="sys-cpu">CPU LOAD : CALCULATING...</p>
+            <p id="sys-ram">RAM USAGE: CALCULATING...</p>
+            <p id="sys-gpu">SYS TEMP : CALCULATING...</p>
+            <p>NETWORK  : OK</p>
         </div>
 
         <!-- MAGI System Text -->
@@ -35,6 +50,15 @@
 
         <!-- Paneles de estado -->
         <div class="panels-wrapper">
+            <svg id="magi-lines-svg" class="magi-lines" viewBox="0 0 800 600">
+                <line id="magi-line-gemini" class="magi-line" x1="400" y1="300" x2="400" y2="269" />
+                <line id="magi-line-claude" class="magi-line" x1="400" y1="300" x2="253" y2="385" />
+                <line id="magi-line-local" class="magi-line" x1="400" y1="300" x2="547" y2="385" />
+                <circle id="magi-circle-center" class="magi-circle" cx="400" cy="300" r="12" />
+            </svg>
+            
+            <div id="magi-center-text" class="magi-center-text">MAGI</div>
+
             <!-- Panel 1: Claude (Abajo Izquierda) -->
             <div id="panel-claude" class="panel panel-left status-ok">
                 <div class="panel-content">
@@ -60,6 +84,22 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- OVERLAY DE EMERGENCIA GLOBAL (EVANGELION) -->
+    <div id="emergency-overlay" class="emergency-overlay hidden">
+        <div class="emergency-stripes top-stripes"></div>
+        <div class="emergency-japanese">| 非常事態 |</div>
+        
+        <div class="emergency-content">
+            <h1 class="emergency-text">EMERGENCY</h1>
+            <div class="emergency-line"></div>
+            <!-- Contador GIGANTE en el centro -->
+            <div id="countdown" class="countdown-text">05:00:000</div>
+        </div>
+        
+        <div class="emergency-japanese">| 非常事態 |</div>
+        <div class="emergency-stripes bottom-stripes"></div>
     </div>
 
     <script src="renderer.js"></script>
